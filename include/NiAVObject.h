@@ -1,10 +1,15 @@
 // NiAVObject.h: NiAVObject, an object with a place in the scene: its parent, its transforms and its bound
 // (standards Q5: use it, do not redefine it).
-// src: PC_PDB_2019 (class NiAVObject, 0x120 bytes) and CommonLibF4 (RE::NiAVObject, MIT) for the layout and for the
-// 18 virtual functions it adds and their order, which is the 1.10.163 one. The field names are the ones the tree's
-// own copies agree on, with the count: m_kWorld (330), m_pkParent (326), m_kLocal (305), m_uFlags (234),
-// m_kWorldBound (201), m_spCollisionObject (184), m_kPreviousWorld (152), uiUserData (123). The four small fields at
-// the end have no majority in the tree and keep CommonLibF4's names.
+// src: PC_PDB_2019 (class NiAVObject, 0x120 bytes, the names and types of the last five fields, and the seven
+// functions of NiObject it overrides) and CommonLibF4 (RE::NiAVObject, MIT) for the layout and for the 18 virtual
+// functions it adds and their order, which is the 1.10.163 one. The field names are the ones the tree's own copies
+// agree on, with the count: m_kWorld (330), m_pkParent (326), m_kLocal (305), m_uFlags (234), m_kWorldBound (201),
+// m_spCollisionObject (184), m_kPreviousWorld (152), uiUserData (123). The five fields at the end had no majority in
+// the tree and used to carry CommonLibF4's names; momusdigital read the PDB's own names and types for them on #12,
+// and those are what they carry now.
+// PostLinkObject (slot 33) is NOT declared here, unlike in NiObjectNET: the symbols hold no NiAVObject one. That is
+// the symbol list's silence, not a finding - an override folded into an identical function would be missing from it
+// the same way - so the slot is left to NiObjectNET's rather than claimed either way.
 // Nothing here is defined, meaning none of these functions has a body.
 #pragma once
 #include "f4_common.h"
@@ -24,7 +29,16 @@ class PerformOpFunc;
 class NiAVObject : public NiObjectNET
 {
 public:
-    virtual ~NiAVObject();   // slot 0 (+0x0)
+    // the slots of NiObject this class overrides: the same slots, so the table does not change. They are declared so
+    // that a qualified call, NiAVObject::LoadBinary(...), reaches this class and not NiObject.
+    virtual ~NiAVObject();                                   // slot 0  (+0x0)
+    virtual const NiRTTI* GetRTTI() const;                   // slot 2  (+0x10)
+    virtual void LoadBinary(NiStream& arStream);             // slot 27 (+0xd8)
+    virtual void LinkObject(NiStream& arStream);             // slot 28 (+0xe0)
+    virtual bool RegisterStreamables(NiStream& arStream);    // slot 29 (+0xe8)
+    virtual void SaveBinary(NiStream& arStream);             // slot 30 (+0xf0)
+    virtual bool IsEqual(NiObject* apObject);                // slot 31 (+0xf8)
+    virtual void ProcessClone(NiCloningProcess& arCloning);  // slot 32 (+0x100)
 
     // virtual functions in vftable order (the slots this class adds to NiObject's)
     virtual void UpdateControllers(NiUpdateData& arData);                                                        // slot 40 (+0x140)
@@ -52,11 +66,13 @@ public:
     NiBound m_kWorldBound;                                // 0xb0
     NiTransform m_kPreviousWorld;                         // 0xc0
     NiPointer<NiCollisionObject> m_spCollisionObject;     // 0x100
+    // m_uFlags is NiTFlags<unsigned __int64, NiAVObject> in PC_PDB_2019. It is the plain uint64_t it has always been
+    // here, because NiTFlags is not written yet; the width and the offset are the same either way.
     uint64_t m_uFlags;                                    // 0x108
     uintptr_t uiUserData;                                 // 0x110
-    float fadeAmount;                                     // 0x118
-    int8_t multType;                                      // 0x11c
-    int8_t meshLODFadingLevel;                            // 0x11d
-    int8_t currentMeshLODLevel;                           // 0x11e
-    int8_t previousMeshLODLevel;                          // 0x11f
+    float fFadeAmount;                                    // 0x118
+    unsigned char eMultType;                              // 0x11c
+    unsigned char cMeshLODFadingLevel;                    // 0x11d
+    unsigned char ucCurrentMeshLODLevel;                  // 0x11e
+    unsigned char ucPreviousMeshLODLevel;                 // 0x11f
 };
