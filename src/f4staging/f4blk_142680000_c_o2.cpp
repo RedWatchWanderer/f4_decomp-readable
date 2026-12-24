@@ -18,6 +18,7 @@ struct Target {
 };
 
 // A three-word array: a live allocation followed by its end and capacity words.
+template <int kPart>
 struct Trio {
     void* p;
     void* q;
@@ -49,17 +50,17 @@ struct Member43C0 {
 // The member order fixes the reverse destruction order.
 struct FUN_14268c030 {
     char pad0[8];
-    Trio a8;
+    Trio<0> a8;
     char pad1[0x58];
-    Trio a78;
+    Trio<1> a78;
     char pad2[0x40];
-    Trio ad0;
+    Trio<2> ad0;
     char pad3[0x138];
-    Trio a220;
+    Trio<3> a220;
     char pad4[0x30];
     Array268 a268;
     char pad5[0x389f];
-    Trio a3b08;
+    Trio<4> a3b08;
     char pad6[0xd0];
     Array3BF0 a3bf0;
     char pad7[0x2b7];
@@ -373,24 +374,48 @@ extern "C" void FUN_14268c8c0(Cls_14268c8c0* self)
 
 // @f4 0x14268c940
 namespace f4m_14268c940 {
-void FUN_142612120(void* obj);
 
 extern "C" {
     extern void (*DAT_1465a34c0)(void*);
 }
+void FUN_142612120(void* details);
+
+struct Details {
+    ~Details() { FUN_142612120(this); }
+
+    uint8_t data[0x258];
+};
+
+struct HeapText {
+    ~HeapText()
+    {
+        if (data) {
+            DAT_1465a34c0(data);
+            data = 0;
+            end = 0;
+            capacity = 0;
+        }
+    }
+
+    void* data;
+    void* end;
+    void* capacity;
+};
 
 struct Element {
+    ~Element()
+    {
+        if (flag290)
+            flag290 = 0;
+    }
+
     uint64_t unk00;
-    void* m_ptr08;
-    void* m_ptr10;
-    void* m_ptr18;
-    uint64_t unk20, unk28, unk30;
-    uint64_t m_arg38;
-    uint64_t unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unka0, unka8, unkb0, unkb8, unkc0, unkc8, unkd0, unkd8, unke0, unke8, unkf0, unkf8, unk100, unk108, unk110, unk118, unk120, unk128, unk130, unk138, unk140, unk148, unk150, unk158, unk160, unk168, unk170, unk178, unk180, unk188, unk190, unk198, unk1a0, unk1a8, unk1b0, unk1b8, unk1c0, unk1c8, unk1d0, unk1d8, unk1e0, unk1e8, unk1f0, unk1f8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk238, unk240, unk248, unk250, unk258, unk260, unk268, unk270, unk278, unk280, unk288;
-    uint8_t m_flag290;
-    uint8_t unk291;
-    uint16_t unk292;
-    uint32_t unk294;
+    HeapText text;        // 008
+    uint64_t unk20;
+    uint64_t unk28;
+    uint64_t unk30;
+    Details details;      // 038
+    uint8_t flag290;      // 290
 };
 
 struct Owner {
@@ -399,30 +424,12 @@ struct Owner {
     Element m_elems[1];
 };
 
-struct ElementGuard {
-    Element* e;
-    ~ElementGuard() { e = 0; }
-};
-
 void FUN_14268c940(Owner* owner)
 {
-    for (size_t i = 0; i < owner->m_count; ++i) {
-        Element* e = &owner->m_elems[i];
-        {
-            ElementGuard guard;
-            guard.e = e;
-            if (e->m_flag290) e->m_flag290 = 0;
-            FUN_142612120(&guard.e->m_arg38);
-        }
-        void* p = e->m_ptr08;
-        if (p) {
-            DAT_1465a34c0(p);
-            e->m_ptr08 = 0;
-            e->m_ptr10 = 0;
-            e->m_ptr18 = 0;
-        }
-    }
+    for (size_t i = 0; i < owner->m_count; ++i)
+        owner->m_elems[i].~Element();
 }
+
 }   // namespace f4m_14268c940
 
 // @f4 0x14268ca10
