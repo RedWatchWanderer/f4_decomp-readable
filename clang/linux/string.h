@@ -6,6 +6,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+typedef int errno_t;
 int memcpy_s(void *, size_t, const void *, size_t);
 int memmove_s(void *, size_t, const void *, size_t);
 int strcpy_s(char *, size_t, const char *);

@@ -27,3 +27,11 @@ F4_WIDE unsigned long f4__shiftleft128(unsigned long lo, unsigned long hi, unsig
 F4_WIDE unsigned long f4__shiftright128(unsigned long lo, unsigned long hi, unsigned char n) { return (unsigned long)((((unsigned __int128)hi << 64) | lo) >> (n & 63)); }
 F4_WIDE void f4__stosq(unsigned long *d, unsigned long v, unsigned long n) { __asm__ volatile("rep stosq" : "+D"(d), "+c"(n) : "a"(v) : "memory"); }
 F4_WIDE void f4__movsq(unsigned long *d, const unsigned long *s, unsigned long n) { __asm__ volatile("rep movsq" : "+D"(d), "+S"(s), "+c"(n) : : "memory"); }
+#ifdef __cplusplus
+namespace std {   // what Visual C++'s own library calls to throw; declarations only
+[[noreturn]] void _Xbad_alloc();
+[[noreturn]] void _Xbad_function_call();
+[[noreturn]] void _Xlength_error(const char *);
+[[noreturn]] void _Xout_of_range(const char *);
+}
+#endif

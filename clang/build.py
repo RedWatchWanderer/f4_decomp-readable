@@ -18,18 +18,25 @@ KIND = {'m128_f32': 'float', 'm128d_f64': 'double', 'm128_u8': 'unsigned char', 
         'm128i_i8': 'char', 'm128i_u8': 'unsigned char', 'm128i_i16': 'short', 'm128i_u16': 'unsigned short', 'm128i_i32': 'int', 'm128i_u32': 'unsigned int',
         'm128i_i64': '__int64', 'm128i_u64': 'unsigned __int64'}
 MEMBER = re.compile(r'(?<![\w)\].>])((?:\w+(?:\[[^\[\]]*\])?(?:\.|->))*\w+(?:\[[^\[\]]*\])?)\.(m128[di]?_\w+)\b')
+RESULT = re.compile(r'(?<![\w)\].>])((?:\w+(?:\[[^\[\]]*\])?(?:\.|->))*\w+\(\))\.(m128[di]?_\w+)(?=\s*\[)')   # the same on what a function returns, which has no address
 BLOCK = re.compile(r'(?m)^(?=// @f4 0x)')
 ONE = re.compile(r'extern\s+"C"\s+([^{};]*?\b([A-Za-z_]\w*)\s*(?:\([^;{}]*\)[^;{}]*|(?:\[[^\]]*\])*))\s*;'); MANY = re.compile(r'extern\s+"C"\s*\{([^{}]*)\}')
 EACH = re.compile(r'(?<=[;{\n])\s*([^{};]*?\b([A-Za-z_]\w*)\s*(?:\([^;{}]*\)[^;{}]*|(?:\[[^\]]*\])*))\s*;')
 SKIP = re.compile(r'(?:void|int|char|bool|float|double|long|short|throw|noexcept|__\w*|_Interlocked\w*|_ReadWrite\w*|_mm\w*)$')
 
-CLASH = re.compile(r"(?:conflicting types for|declaration of|redeclaration of|functions that differ only in their return type cannot be overloaded) ?'(\w+)'")   # part() did not see it: the other one is in a header, or data
+CLANG = shutil.which('clang-cl') or shutil.which('clang') or 'C:/Program Files/LLVM/bin/clang-cl.exe'
+LINE = re.compile(r'(?m)^[ \t]*#[ \t]*line\b')
+CLASH = re.compile(r"(?:conflicting types for|(?:re)?declaration of|redefinition of|functions that differ only in their return type cannot be overloaded) ?'(\w+)'")   # part() did not see it: the other one is in a header, or data
 
 
 def adapt(t):
-    """Clang's vector types have no member arrays, and shifting -1 is not a constant expression for it."""
+    """Clang's vector types have no member arrays, and shifting -1 is not a constant expression for it. It drops the functions of an unnamed namespace that the
+    file does not call, so the namespace gets a name; clang/link_check.py and f4_decomp_exe know it."""
+    t = re.sub(r'\bnamespace(\s*)\{', r'inline namespace f4_unnamed\1{', t)
     t = MEMBER.sub(lambda m: '((%s*)&%s)' % (KIND[m.group(2)], m.group(1)) if m.group(2) in KIND else m.group(), t)
+    t = RESULT.sub(lambda m: '((%s __attribute__((__vector_size__(16))))%s)' % (KIND[m.group(2)], m.group(1)) if m.group(2) in KIND else m.group(), t)
     t = re.sub(r'\.(?:m128_f32|m128d_f64)(?=\s*\[)', '', t)
+    t = re.sub(r'\(-1 << (\w+)\)', r'((int)(~0u << \1))', t)
     return re.sub(r'~\(-1 << \(([^()]+)\)\)', r'((1 << (\1)) - 1)', t)
 
 
@@ -68,7 +75,10 @@ def linux_sdk(kit, vc, to):
     for d in [*kit, vc]:
         for p in d.iterdir():
             if p.suffix.lower() in ('.h', '.inl') and (d != vc or p.name.lower() in ('sal.h', 'concurrencysal.h')):
-                q = to / d.name / p.name; q.parent.mkdir(parents=True, exist_ok=True); t = re.sub(r'(?m)^(\s*#\s*define\s+)__null\b', r'\1__sal_null', p.read_bytes().decode('latin-1')); q.write_bytes(widths(directx(t) if p.name.startswith('DirectXMath') else t).encode('latin-1'))   # __null is Clang's NULL
+                q = to / d.name / p.name; q.parent.mkdir(parents=True, exist_ok=True); t = re.sub(r'(?m)^(\s*#\s*define\s+)__null\b', r'\1__sal_null', p.read_bytes().decode('latin-1'))
+                if p.name.lower().startswith(('winsock', 'ws2')): t = re.sub(r'\b(u_long|fd_set|timeval|select|gethostname)\b', r'win_\1', t)   # the C library has its own
+                t = re.sub(r'\b__(in|out|inout)\b', r'__sal_\1', t)   # names the Linux C++ library uses
+                t = widths(directx(t) if p.name.startswith('DirectX') else t); q.write_bytes(('#include "sdk_begin.h"\n%s\n#include "sdk_end.h"\n' % t).encode('latin-1'))
     return [to / d.name for d in [*reversed(kit), vc]]
 
 
@@ -106,7 +116,7 @@ def overlay(folders, to):
 
 def main():
     a = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    a.add_argument('--target', choices=('windows', 'linux'), default='windows'); a.add_argument('--clang', default=shutil.which('clang-cl') or shutil.which('clang') or 'C:/Program Files/LLVM/bin/clang-cl.exe'); a.add_argument('--only'); a.add_argument('--sample', type=int)
+    a.add_argument('--target', choices=('windows', 'linux'), default='windows'); a.add_argument('--clang', default=CLANG); a.add_argument('--only'); a.add_argument('--sample', type=int)
     a.add_argument('--jobs', type=int, default=os.cpu_count() or 4); a.add_argument('--out'); a.add_argument('--source', default=str(ROOT)); a.add_argument('--report', default='clang.json'); a = a.parse_args()
     import msvc; root = Path(a.source).resolve(); var, folder, _, sdk = msvc.COMPILERS['vs2012']; native = a.target == 'linux'; system = []
     ahead = {n for p in (root / 'include').rglob('*') if p.is_file() for n in FORWARD.findall(p.read_bytes().decode('latin-1'))} if native else set()
@@ -124,7 +134,7 @@ def main():
             own = ROOT / 'clang/linux'; sdk = linux_sdk(system[1:], system[0], top / 'sdk') if system else []; common = ['-include', str(own / 'wide.h'), '-I' + str(own), *overlay([own, *sdk], top / 'case.json')]
             common += [y for x in sdk for y in ('-isystem', str(x))]
         else:
-            for p in system[-1].glob('DirectXMath*'): q = inc / p.name; q.parent.mkdir(parents=True, exist_ok=True); q.write_bytes(directx(p.read_bytes().decode('latin-1')).encode('latin-1'))
+            for p in system[-1].glob('DirectX*'): q = inc / p.name; q.parent.mkdir(parents=True, exist_ok=True); q.write_bytes(directx(p.read_bytes().decode('latin-1')).encode('latin-1'))
             common = ['/X', *['/imsvc' + str(x) for x in system]] + (overlay(system, top / 'case.json') if os.name != 'nt' else [])
         for p in (root / 'include').rglob('*'):
             if p.is_file(): q = inc / p.relative_to(root / 'include'); q.parent.mkdir(parents=True, exist_ok=True); q.write_bytes(fix(p.read_bytes().decode('latin-1')).encode('latin-1'))
@@ -132,28 +142,37 @@ def main():
         def one(u):
             """(functions compiled, {address: first error}) of one file"""
             src = root / u['source']; parts = [x for x in BLOCK.split(fix(src.read_bytes().decode('latin-1')))]; parts = part(parts)
-            at = {('0x' + re.match(r'// @f4 0x([0-9a-f]+)', p).group(1)): i for i, p in enumerate(parts) if i}; lost = {}; renamed = set(); tag = hashlib.md5(u['source'].encode()).hexdigest(); d = top / tag; d.mkdir()
+            at = {('0x' + re.match(r'// @f4 0x([0-9a-f]+)', p).group(1)): i for i, p in enumerate(parts) if i}; lost = {}; renamed = set(); spec = set(); real = False; tag = hashlib.md5(u['source'].encode()).hexdigest(); d = top / tag; d.mkdir()
             try:
-                for _ in range(20):
-                    f = d / src.name; live = [p if i not in lost else '\n' * p.count('\n') for i, p in enumerate(parts)]; f.write_bytes(''.join(live).encode('latin-1')); o = d / 'u.obj'
+                for _ in range(40):
+                    f = d / src.name; live = [p if i not in lost else '\n' * p.count('\n') for i, p in enumerate(parts)]; text = ''.join(live); plain = LINE.sub('//', text); real = real or plain == text; f.write_bytes((text if real else plain).encode('latin-1')); o = d / 'u.obj'
                     inc_dirs = [inc, *[root / x for x in u.get('include', [])], src.parent]
-                    if native: c = [a.clang, '--driver-mode=g++', '--target=x86_64-linux-gnu', '-c', '-msse4.1', '-fms-extensions', '-fms-compatibility', '-fms-compatibility-version=19.00', '-fgnuc-version=4.2.1', '-fexceptions', '-fcxx-exceptions', '-fdeclspec', '-fshort-wchar', '-mms-bitfields', '-w', '-Wno-c++11-narrowing', '-D__STDC__=1', '-ferror-limit=0', '-fdiagnostics-format=msvc', *linux_flags(u['flags']), *common, *['-I' + str(x) for x in inc_dirs], '-o', str(o), str(f)]
-                    else: c = [a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', '-msse4.1', '-fmsc-version=1700', '-Wno-everything', '-ferror-limit=0', *u['flags'], *common, *['/I' + str(x) for x in inc_dirs], '/Fo' + str(o), '--', str(f)]
+                    if native: c = [a.clang, '--driver-mode=g++', '--target=x86_64-linux-gnu', '-c', '-msse4.1', '-fms-extensions', '-fms-compatibility', '-fms-compatibility-version=19.00', '-fgnuc-version=4.2.1', '-fexceptions', '-fcxx-exceptions', '-fdeclspec', '-fshort-wchar', '-mms-bitfields', '-w', '-Wno-c++11-narrowing', '-D__STDC__=1', '-ferror-limit=0', '-fdiagnostics-format=msvc', '-ffunction-sections', *linux_flags(u['flags']), *common, *['-I' + str(x) for x in inc_dirs], '-o', str(o), str(f)]
+                    else: c = [a.clang, '--driver-mode=cl', '--target=x86_64-pc-windows-msvc', '/c', '/nologo', '-msse4.1', '-fmsc-version=1700', '-Wno-everything', '-ferror-limit=0', '/Gy', '/FI' + str(ROOT / 'clang/windows/first.h'), *u['flags'], *common, *['/I' + str(x) for x in inc_dirs], '/Fo' + str(o), '--', str(f)]
                     try: r = subprocess.run(c, env=env, capture_output=True, text=True, errors='replace', timeout=300, cwd=d)
                     except subprocess.TimeoutExpired: return 0, {x['address']: 'timeout' for x in u['functions']}
+                    if not r.returncode and not real: real = True; continue   # #line moves the errors, so it goes back in only when there are none
                     if not r.returncode:
                         if a.out: q = Path(a.out) / (u['source'].replace('/', '__') + '.obj'); q.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(o, q)
                         break
-                    ends = []; n = 0; bad = {}; again = set()
+                    ends = []; n = 0; bad = {}; again = set(); marks = {}
                     for p in parts: n += p.count('\n'); ends.append(n)
                     for m in re.finditer(r'(?m)^(.*?)\((\d+)(?:,\d+)?\)\s*: (?:fatal )?error: (.*)$', r.stderr + r.stdout):
                         if Path(m.group(1)).name.lower() != src.name.lower(): continue
                         i = next((i for i, e in enumerate(ends) if int(m.group(2)) <= e), 0); bad.setdefault(i, m.group(3)[:200]); x = CLASH.match(m.group(3))
+                        if i and m.group(3).startswith("template specialization requires 'template<>'") and i not in spec:   # Visual C++ takes it without
+                            k = int(m.group(2)) - ends[i - 1] - 1; marks.setdefault(i, set()).add(k)
                         if i and x and not SKIP.match(x.group(1)) and (i, x.group(1)) not in renamed: again.add((i, x.group(1)))
-                    bad = {i: w for i, w in bad.items() if i and i not in lost and i not in {j for j, _ in again}}
+                    if not any(i and i not in lost for i in bad) and not again and not marks:   # the error is in a header: blame the function that made Clang look there
+                        w = ''
+                        for m in re.finditer(r'(?m)^(.*?)\((\d+)(?:,\d+)?\)\s*: (?:(?:fatal )?error: (.*)|note: in .*requested here)$', r.stderr + r.stdout):
+                            if m.group(3): w = m.group(3)[:200]
+                            elif Path(m.group(1)).name.lower() == src.name.lower(): bad.setdefault(next((i for i, e in enumerate(ends) if int(m.group(2)) <= e), 0), w)
+                    bad = {i: w for i, w in bad.items() if i and i not in lost and i not in {j for j, _ in again} and i not in marks}
                     for i, x in again: parts[i] = re.sub(r'\b%s\b' % x, '%s__%d' % (x, i), parts[i])
+                    for i, k in marks.items(): spec.add(i); row = parts[i].split('\n'); parts[i] = '\n'.join('template<> ' + x if j in k else x for j, x in enumerate(row))
                     renamed |= again
-                    if again: lost.update(bad); continue
+                    if again or marks: lost.update(bad); continue
                     if not bad:
                         w = re.search(r'error: (.*)', r.stderr + r.stdout); return 0, {x['address']: (w.group(1)[:200] if w else 'failed') for x in u['functions']}
                     lost.update(bad)

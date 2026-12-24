@@ -2,6 +2,7 @@
 #pragma once
 #include_next <stdlib.h>
 #include <stddef.h>
+#define _countof(a) (sizeof(a) / sizeof((a)[0]))
 #ifdef __cplusplus
 extern "C" {
 #endif

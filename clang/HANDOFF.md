@@ -25,6 +25,8 @@ The output does **not** have to match the original bytes here. Behaviour has to 
 
 - `clang/build.py` compiles the source with Clang for the Windows target (`x86_64-pc-windows-msvc`), on Windows or Linux, without Wine. It adapts a temporary
   copy of each file; a function that does not compile is left out and the rest of the file is tried again. Its report lists the first error of each.
+  With `--target linux` it compiles for native Linux (`x86_64-linux-gnu`) instead.
+- `clang/linux/` holds what the native target needs in place of Visual C++'s headers. Its functions are declarations: nothing implements them yet.
 - `clang/link_check.py FOLDER` reads the objects written with `--out FOLDER` and says what each name they need leads to.
 - The rest is `main`. Read `README.md` first ("Names and files", "What you need").
 
@@ -34,36 +36,49 @@ unpacks it; set `F4_MSVC_ROOT` to that folder. Running the result needs the owne
     python3 clang/build.py --sample 300 --report /tmp/s.json          # quick check
     python3 clang/build.py --out /tmp/objs --report /tmp/full.json    # everything
     python3 clang/link_check.py /tmp/objs
+    python3 clang/build.py --target linux --report /tmp/linux.json    # native Linux
 
 ## What is known (24 December 2026)
 
-These are samples, not full runs. **No full run has been done; do that first.**
+Full runs, Clang 21.1.8 on Linux, all 15,037 files and 269,826 functions:
 
-| Test | Result |
-|---|---|
-| Clang 23 on Windows, files unchanged | 242 of 400 files |
-| The same with `build.py`'s changes, 300 files | 6,042 of 6,171 functions (97.9%) |
-| Clang 23 on Windows, 60 files, current tree | 450 of 483 functions |
-| Clang 18 on Linux (WSL), 19 facegen files, current tree | 347 of 395 functions |
-| GCC 16 (MinGW), files unchanged | 25 of 40 files |
-| Native target `x86_64-linux-gnu`, 60 files | 0 of 938 functions |
-| Names needed by 96 objects that lead to a known address | 3,816 of 4,232 (90%) |
+| Target | Functions that compile | Files that compile whole |
+|---|---|---|
+| Windows, `build.py` as handed over | 258,606 (95.8%) | 12,795 |
+| Windows, now | 268,018 (99.3%) | 13,937 |
+| Native Linux, now | 266,301 (98.7%) | 13,359 |
 
-- **Native Linux at 0** came almost wholly from one kind of error, an unknown type name that fails the whole file. The name was not recorded. Look at the
-  first error of any file: `-fms-extensions -fms-compatibility -fdeclspec -fshort-wchar` were on, and the likely places are `f4_common.h` and `intrin.h`.
-- **The unknown names** are mostly the C runtime's (`_fltused`, `memcpy`, `strlen`, `__CxxFrameHandler3`, `_purecall`, `type_info`'s vftable, `operator delete`), then
-  inline functions Clang wrote out where the original compiler did not.
-- **60 of 1,722 functions** in those objects were not there under the name `build/units` gives. Find out why (inlined away, or another decorated name).
+"Compiles" is all that says: the whole was not linked or run. One check went further: three functions (`setMulQH<4>`, `ReadUInt32fixlen`, `SwapOrder`), 33,188 calls
+with made-up input, linked with `lld-link` and run under Wine for Windows, and run natively on Linux. Both gave the same hash. `build.py` was not run on a Windows machine since these changes, only for the Windows target on
+Linux. A sample (`--sample 300`) is kinder than the full run, because it misses folders with their own kind of error; `--only src/bnet` and the like find those.
 
-Errors that are left, commonest first:
+**Native Linux.** What stood in the way, and what `build.py` does about it, in the adapted copies only:
 
-1. `overloaded 'operator+' must have at least one parameter of class or enumeration type`, in the 2012 SDK's `DirectXMath.h`: `XMVECTOR` is a plain vector to Clang, which has
-   operators of its own for it. Try `_XM_NO_XMVECTOR_OVERLOADS_`, or the current DirectXMath from Microsoft's GitHub ahead of the old one.
-2. `conflicting types for 'TlsGetValue'`, `EnterCriticalSection`, `DeleteCriticalSection`, `VirtualAlloc`, `_InterlockedDecrement`: functions declare Windows or
-   compiler functions by hand with other types than the header, or than another function in the same file. `part()` renames a clash between two functions as
-   `name__N`; it misses a clash with an included header, and it skips intrinsics on purpose.
-3. `declaration of 'etMemContextS' with C language linkage conflicts with declaration in global scope`: `extern "C"` data declared in a namespace and again outside.
-4. `template specialization requires 'template<>'`, `operator delete cannot be declared inside a namespace`, `~X` deleted in a base only: a few places each.
+- The unknown type name that failed every file was glibc's `__extern_always_inline`: `-fms-compatibility` stops Clang from saying it is GNU C.
+  `-fgnuc-version` brings that back. `intrin.h` was missing too, and `char16_t` is off below `-fms-compatibility-version=19`.
+- `widths()` turns `long` into `int`, `__int64` and `long long` into `long`, and `long double` into `double`, outside strings and comments. So `size_t`, `int64_t` and
+  `__int64` are one type, as on Windows. Clang's 64-bit intrinsics take `long long`, so `linux/wide.h` has its own (tested at run time, `-O0` and `-O2`).
+- `windows.h`, Direct3D and XAudio2 come from the 2012 SDK, adapted the same way, so these files need `F4_MSVC_ROOT`. `linux/sdk_begin.h` and `sdk_end.h` go around
+  each of those headers, so that only they see `_WIN32` and `_MSC_VER`. The functions they declare still have to be replaced.
+- Names from inside Visual C++'s own library (`std::_Wrap_alloc`, `_Tree_val`, ...) are not there on Linux. The functions that use them do not compile.
+- **Class layout differs.** Linux puts a derived class's first members into the padding at the end of its base; Visual C++ does not. Clang has no switch for it
+  (`-fc++-abi=microsoft` is refused for Linux). The source's own `static_assert`s catch many cases, but **a class without one is silently different**, and code that
+  uses fixed offsets into it would be wrong. The fix is explicit padding at the end of the base. `std::string`, `std::vector` and so on differ as well.
+- `wchar_t` is 2 bytes (`-fshort-wchar`), so the C library's `wcs...` functions must not be used on it.
+
+**Both targets.** `build.py` now acts on Clang's own errors before it leaves a function out: it renames a declaration that clashes with a header or with data (`name__N`,
+as `part()` does), and adds a missing `template<>`. An error inside a header is put down to the function that led there. Files with `#line` are read without it first,
+because it moves the line numbers. DirectXMath's operators for `XMVECTOR` are taken out, since Clang has its own.
+
+Errors that are left, that need a decision and not only a fix:
+
+- `operator new` or `operator delete` `cannot be declared inside a namespace`. Renaming or moving them compiles, but can change which allocator a `new` or `delete` uses.
+  Look at each.
+- `_InterlockedIncrement` and `_InterlockedDecrement` declared by hand with another type: a renamed one would not be the intrinsic any more.
+
+`python3 clang/link_check.py` on the Windows objects: 260,096 functions found under their name, 9,354 not.
+Nearly all of those were initializers of globals (`??__E...`), which Clang merges into one function, and functions of unnamed namespaces that Clang drops because the
+file does not call them. `clang/windows/first.h` and a name for the namespace (`f4_unnamed`) keep both; the counts above are from before that.
 
 ## How the source is built up, and why it matters for linking
 
@@ -79,7 +94,7 @@ Errors that are left, commonest first:
 
 ## Suggested order
 
-1. Full run of `build.py`. Commit the counts, not the objects. Fix the errors above by how many functions each costs.
+1. Done: full run of `build.py`. Fix the errors above by how many functions each costs.
 2. Give each function and global one name by address, for example with `llvm-objcopy --redefine-syms`, so that `lld-link` can link the objects. Functions
    that do not compile keep the game's version.
 3. Build an executable that jumps into the Clang code, as `f4_decomp_exe` does. Switch functions over in groups, small leaf functions first, and test under Proton.
